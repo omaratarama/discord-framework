@@ -1,0 +1,35 @@
+{
+  "name": "@framework/modules",
+  "version": "0.1.0",
+  "description": "Sistema de módulos: definición tipada, resolución de dependencias con versiones, registro de servicios autorizado, ciclo de vida con limpieza y aislamiento por bot.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@framework/cache": "^0.1.0",
+    "@framework/commands": "^0.1.0",
+    "@framework/database": "^0.1.0",
+    "@framework/events": "^0.1.0",
+    "@framework/interactions": "^0.1.0",
+    "@framework/logger": "^0.1.0",
+    "@framework/middleware": "^0.1.0",
+    "@framework/permissions": "^0.1.0",
+    "@framework/shared": "^0.1.0",
+    "@framework/validation": "^0.1.0",
+    "discord.js": "^14.29.0",
+    "@framework/limits": "0.1.0",
+    "@framework/metrics": "0.1.0",
+    "@framework/scheduler": "0.1.0"
+  }
+}

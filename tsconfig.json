@@ -1,0 +1,53 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "packages/shared"
+    },
+    {
+      "path": "packages/validation"
+    },
+    {
+      "path": "packages/logger"
+    },
+    {
+      "path": "packages/permissions"
+    },
+    {
+      "path": "packages/middleware"
+    },
+    {
+      "path": "packages/interactions"
+    },
+    {
+      "path": "packages/events"
+    },
+    {
+      "path": "packages/database"
+    },
+    {
+      "path": "packages/cache"
+    },
+    {
+      "path": "packages/commands"
+    },
+    {
+      "path": "packages/metrics"
+    },
+    {
+      "path": "packages/limits"
+    },
+    {
+      "path": "packages/scheduler"
+    },
+    {
+      "path": "packages/modules"
+    },
+    {
+      "path": "packages/core"
+    },
+    {
+      "path": "apps/bots/ralph-bot"
+    }
+  ]
+}

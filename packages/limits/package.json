@@ -1,0 +1,24 @@
+{
+  "name": "@framework/limits",
+  "version": "0.1.0",
+  "description": "Cooldowns y rate limiting (ventana fija y cubo de fichas) con almacenamiento en memoria o Redis atómico, por bot.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@framework/logger": "0.1.0",
+    "@framework/middleware": "0.1.0",
+    "@framework/shared": "0.1.0"
+  }
+}

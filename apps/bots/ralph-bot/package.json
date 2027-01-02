@@ -1,0 +1,30 @@
+{
+  "name": "ralph-bot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ralph: bot de moderación y seguridad construido sobre @framework/core.",
+  "main": "dist/index.js",
+  "framework": {
+    "kind": "discord-bot",
+    "display": "Ralph (Moderación)"
+  },
+  "scripts": {
+    "start": "node dist/index.js",
+    "db:generate": "prisma generate --schema prisma/schema.prisma",
+    "db:migrate": "prisma migrate dev --schema prisma/schema.prisma",
+    "db:migrate:deploy": "prisma migrate deploy --schema prisma/schema.prisma",
+    "db:migrate:status": "prisma migrate status --schema prisma/schema.prisma"
+  },
+  "dependencies": {
+    "@framework/core": "^0.1.0",
+    "@prisma/client": "^6.19.3",
+    "discord.js": "^14.29.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "prisma": "^6.19.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

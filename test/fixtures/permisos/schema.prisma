@@ -1,0 +1,38 @@
+// Esquema de la ruta de pruebas del framework: fragmento de permisos
+// documentado en docs/MIGRATIONS.md, sobre una base dedicada de pruebas.
+// Los paquetes del framework lo usan para probar el PermissionStore y las
+// transacciones con un cliente Prisma real sin depender de ninguna app.
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model FrameworkRole {
+  id       String   @id
+  priority Int      @default(0)
+  grants   Json
+  inherits String[] @default([])
+}
+
+model FrameworkRoleAssignment {
+  id      String  @id
+  userId  String
+  guildId String?
+  roleId  String
+
+  @@unique([userId, roleId, guildId])
+}
+
+model FrameworkUserGrant {
+  id         String  @id
+  userId     String
+  guildId    String?
+  permission String
+  allowed    Boolean
+}

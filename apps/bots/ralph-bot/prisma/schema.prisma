@@ -1,0 +1,146 @@
+// Esquema Prisma de Ralph (moderación). Sigue el contrato de
+// docs/MIGRATIONS.md: modelos propios del bot con prefijo de dominio Ralph*.
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// Configuración de moderación por servidor (roles de Ralph, canal de
+/// registros, política de sanciones y excepciones). setupComplete distingue
+/// la configuración activa de un asistente dejado a medias.
+model RalphGuildConfig {
+  guildId          String   @id
+  adminRoles       String[] @default([])
+  moderatorRoles   String[] @default([])
+  helperRoles      String[] @default([])
+  logChannelId     String?
+  excludedUsers    String[] @default([])
+  excludedRoles    String[] @default([])
+  excludedChannels String[] @default([])
+  /// Política de escalado: [{ at, action, durationMs }] (JSON).
+  escalation       Json     @default("[]")
+  /// Configuración de los sistemas de protección (Fase 2), validada en código.
+  /// Vacía o ilegible ⇒ todos los sistemas desactivados (fail-safe).
+  protection       Json     @default("{}")
+  setupComplete    Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+/// Contador de casos por servidor: numeración secuencial y no ambigua.
+model RalphCaseCounter {
+  guildId   String @id
+  lastCase  Int    @default(0)
+  updatedAt DateTime @updatedAt
+}
+
+/// Caso de moderación: registro inmutable de cada acción con su resultado
+/// real. Las advertencias activas son casos 'warn' con estado 'active'.
+model RalphCase {
+  id          Int      @id @default(autoincrement())
+  caseNumber  Int
+  guildId     String
+  moderatorId String
+  targetId    String?
+  type        String
+  reason      String?
+  /// Duración aplicada (ms) para sanciones temporales.
+  durationMs  BigInt?
+  /// success | failed: resultado real comunicado por Discord.
+  outcome     String
+  /// active | cleared | reverted | applied (estado del efecto en vigor).
+  status      String
+  /// Detalles de auditoría: canal, mensajes purgados, escalada, actor bot...
+  metadata    Json?
+  createdAt    DateTime @default(now())
+
+  @@unique([guildId, caseNumber])
+  @@index([guildId, type, targetId])
+  @@index([guildId, createdAt])
+}
+
+/// Registro de servidores del bot (módulo Guild Registry del framework).
+/// Fragmento estándar: cada bot lo copia en su propio esquema (docs/MIGRATIONS.md).
+/// La salida del bot NUNCA elimina la fila: se marca isPresent=false y botLeftAt.
+model Guild {
+  id              String    @id
+  name            String
+  icon            String?
+  ownerId         String?
+  memberCount     Int?
+  createdAtDiscord DateTime?
+  firstSeenAt     DateTime  @default(now())
+  lastSeenAt      DateTime  @default(now())
+  botJoinedAt     DateTime?
+  botLeftAt       DateTime?
+  isPresent       Boolean   @default(true)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([isPresent])
+}
+
+/// Contador de alertas por servidor: numeración secuencial y no ambigua.
+model RalphAlertCounter {
+  guildId   String   @id
+  lastAlert Int      @default(0)
+  updatedAt DateTime @updatedAt
+}
+
+/// Alerta de protección: detección, evidencia, acción aplicada y estado de
+/// revisión. Persiste en PostgreSQL y sobrevive a reinicios del bot.
+model RalphAlert {
+  id            Int       @id @default(autoincrement())
+  alertNumber   Int
+  guildId       String
+  /// antispam | menciones | filtros | antiraid
+  detector      String
+  userId        String
+  channelId     String?
+  /// Mensaje que originó la alerta (para borrarlo desde el botón).
+  messageId     String?
+  /// baja | media | alta | critica
+  severity      String
+  /// Regla concreta que produjo la detección (texto legible).
+  rule          String
+  /// Evidencia: extractos truncados, recuentos, duración sugerida (JSON).
+  evidence      Json?
+  /// Ninguna acción automática, o la aplicada: eliminar|advertir|timeout.
+  actionTaken   String?
+  /// pendiente | en_revision | resuelta | descartada | falso_positivo
+  status        String    @default("pendiente")
+  /// Caso vinculado (sanción automática o acción del moderador).
+  caseNumber    Int?
+  processedById String?
+  processedAt   DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@unique([guildId, alertNumber])
+  @@index([guildId, status])
+  @@index([guildId, userId])
+  @@index([guildId, messageId])
+}
+
+/// Estado del modo de emergencia por servidor: medidas aplicadas y captura
+/// del estado anterior (para restaurar SOLO los cambios hechos por Ralph).
+model RalphEmergency {
+  guildId       String   @id
+  active        Boolean  @default(false)
+  reason        String?
+  activatedById String?
+  activatedAt   DateTime?
+  deactivatedAt DateTime?
+  /// Por canal: valor anterior de SendMessages; y nivel de verificación previo.
+  snapshot      Json?
+  /// Medidas aplicadas: canales bloqueados, verificación, control de altas.
+  measures      Json?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}

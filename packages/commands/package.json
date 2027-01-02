@@ -1,0 +1,28 @@
+{
+  "name": "@framework/commands",
+  "version": "0.1.0",
+  "description": "Sistema de comandos slash: definición tipada con subcomandos y grupos, registro por bot, despacho seguro y gestión de errores.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@framework/interactions": "^0.1.0",
+    "@framework/logger": "^0.1.0",
+    "@framework/middleware": "^0.1.0",
+    "@framework/permissions": "^0.1.0",
+    "@framework/shared": "^0.1.0",
+    "discord.js": "^14.29.0",
+    "@framework/limits": "0.1.0"
+  }
+}

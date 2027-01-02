@@ -1,0 +1,20 @@
+# Dependencias y artefactos de compilación
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Secretos y entornos locales
+.env
+.env.local
+
+# Clientes Prisma generados por aplicación y pruebas del framework
+**/src/generated/
+test/fixtures/**/generated/
+
+# Cobertura y registros
+coverage/
+*.log
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

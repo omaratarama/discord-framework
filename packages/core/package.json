@@ -1,0 +1,39 @@
+{
+  "name": "@framework/core",
+  "version": "0.1.0",
+  "description": "Núcleo del framework: API pública para crear, iniciar, supervisar y detener bots de Discord.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@framework/cache": "^0.1.0",
+    "@framework/commands": "^0.1.0",
+    "@framework/database": "^0.1.0",
+    "@framework/events": "^0.1.0",
+    "@framework/interactions": "^0.1.0",
+    "@framework/logger": "^0.1.0",
+    "@framework/middleware": "^0.1.0",
+    "@framework/modules": "^0.1.0",
+    "@framework/permissions": "^0.1.0",
+    "@framework/shared": "^0.1.0",
+    "@framework/validation": "^0.1.0",
+    "discord.js": "^14.29.0",
+    "@framework/limits": "0.1.0",
+    "@framework/metrics": "0.1.0",
+    "@framework/scheduler": "0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5"
+  }
+}

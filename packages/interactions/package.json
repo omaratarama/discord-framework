@@ -1,0 +1,27 @@
+{
+  "name": "@framework/interactions",
+  "version": "0.1.0",
+  "description": "Gestión centralizada de interacciones de Discord: botones, menús y modales con enrutamiento, identidades con namespace y versionado, y respuestas seguras.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@framework/logger": "^0.1.0",
+    "@framework/middleware": "^0.1.0",
+    "@framework/permissions": "^0.1.0",
+    "@framework/shared": "^0.1.0",
+    "discord.js": "^14.29.0",
+    "@framework/limits": "0.1.0"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "outDir": "dist",
+    "rootDir": "src"
+  },
+  "include": [
+    "src"
+  ],
+  "references": [
+    {
+      "path": "../shared"
+    },
+    {
+      "path": "../validation"
+    },
+    {
+      "path": "../logger"
+    },
+    {
+      "path": "../permissions"
+    },
+    {
+      "path": "../middleware"
+    },
+    {
+      "path": "../interactions"
+    },
+    {
+      "path": "../events"
+    },
+    {
+      "path": "../database"
+    },
+    {
+      "path": "../cache"
+    },
+    {
+      "path": "../commands"
+    },
+    {
+      "path": "../modules"
+    },
+    {
+      "path": "../metrics"
+    },
+    {
+      "path": "../limits"
+    },
+    {
+      "path": "../scheduler"
+    }
+  ]
+}

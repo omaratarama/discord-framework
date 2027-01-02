@@ -1,0 +1,23 @@
+{
+  "name": "@framework/permissions",
+  "version": "0.1.0",
+  "description": "Permisos propios y de Discord, roles con herencia y jerarquía, proveedores desacoplados y evaluación con denegación por defecto y resultados explicables.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@framework/logger": "^0.1.0",
+    "@framework/shared": "^0.1.0"
+  }
+}

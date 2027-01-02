@@ -1,0 +1,22 @@
+{
+  "name": "@framework/middleware",
+  "version": "0.1.0",
+  "description": "Cadena de middleware tipada con prioridades, continuación/interrupción, contexto compartido y aislamiento por bot; compatible con comandos e interacciones.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@framework/logger": "^0.1.0"
+  }
+}
