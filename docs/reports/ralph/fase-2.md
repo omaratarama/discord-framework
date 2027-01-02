@@ -253,7 +253,10 @@ verificación real en Windows 11.
 - [x] Pruebas de seguridad y falsos positivos ejecutadas.
 - [x] Sin regresiones (455/455; Fase 1 íntegra).
 - [x] Build, typecheck y pruebas correctos.
-- [x] Publicado en GitHub (hash y push en la entrega de esta fase).
+- [x] Publicado en GitHub: commit `d8790cce3c211759d534ecb097666790f15771fe`
+      empujado a `main` de `omaratarama/discord-framework` (push verificado contra
+      la API: 373 archivos, sin `.env`, `node_modules`, `dist` ni clientes
+      generados).
 - [x] Tablas auto-creadas en cada reinicio: verificado destruyendo el
       esquema completo de `bot_ralph` y reiniciando (8/8 tablas recreadas,
       check CORRECTO).
