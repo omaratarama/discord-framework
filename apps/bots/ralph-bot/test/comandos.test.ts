@@ -96,15 +96,15 @@ const canalModerable = (guild: string, opts: { borrados?: number; falla?: boolea
   canalFake(`canal-${guild}`, guild, opts) as unknown as CanalPrueba;
 
 describe.skipIf(!pgDisponible)('comandos de moderación de Ralph', () => {
-  it('el registro contiene exactamente los 17 comandos con permiso ralph.*', () => {
+  it('el registro contiene exactamente los 18 comandos con permiso ralph.*', () => {
     expect(comandosRalph.map((c) => c.name)).toEqual([
       'ban', 'unban', 'kick', 'timeout', 'untimeout', 'warn', 'warnings', 'clearwarnings',
-      'purge', 'slowmode', 'lock', 'unlock', 'setup', 'config', 'help', 'emergencia', 'alertas',
+      'purge', 'slowmode', 'lock', 'unlock', 'setup', 'start', 'config', 'help', 'emergencia', 'alertas',
     ]);
     for (const comando of comandosRalph) {
       const permisos = (comando as unknown as { permissions?: readonly string[] }).permissions;
-      if (comando.name === 'help') {
-        expect(permisos === undefined || permisos.length === 0).toBe(true); // visible para todos
+      if (comando.name === 'help' || comando.name === 'start') {
+        expect(permisos === undefined || permisos.length === 0).toBe(true); // nivel propio: visible para todos
         continue;
       }
       expect(permisos?.length ?? 0).toBeGreaterThan(0);

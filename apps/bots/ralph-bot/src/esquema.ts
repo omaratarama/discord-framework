@@ -10,8 +10,13 @@ import type { Logger } from '@framework/logger';
  */
 export function asegurarEsquema(appDir: string, url: string, logger?: Logger): void {
   const schema = join(appDir, 'prisma', 'schema.prisma');
+  // Comando como cadena única: evita DEP0190 (args-array con shell:true no
+  // escapa argumentos) y funciona igual en Windows (PowerShell/CMD) y POSIX,
+  // porque npx resuelve el binario en ambas shells. La ruta del esquema se
+  // entrecomilla para resistir espacios en la ruta del proyecto.
   const ejecutar = (argumentos: string[]): { ok: boolean; salida: string } => {
-    const resultado = spawnSync('npx', ['--no-install', 'prisma', ...argumentos, '--schema', schema], {
+    const comando = `npx --no-install prisma ${argumentos.join(' ')} --schema "${schema}"`;
+    const resultado = spawnSync(comando, {
       cwd: appDir,
       shell: true,
       encoding: 'utf8',

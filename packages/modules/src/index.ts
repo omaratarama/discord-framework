@@ -46,3 +46,15 @@ export type {
   ResumenSincronizacion,
   ResultadoRegistro,
 } from './guild-registry/store';
+
+// User Registry: módulo reutilizable de registro global de usuarios por bot.
+export { userRegistryModule } from './user-registry/module';
+export type { UserRegistryConfig } from './user-registry/module';
+export { createUserRegistryStore, UserRegistryStore } from './user-registry/store';
+export type {
+  UserRegistro,
+  UserRow,
+  UserGuildRegistro,
+  UserGuildRow,
+  ResumenSincronizacionUsuarios,
+} from './user-registry/store';

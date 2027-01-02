@@ -10,7 +10,7 @@ import {
   type Logger,
 } from '@framework/core';
 import { crearObtenerRolesPorRest, crearProveedorPermisosRalph, type ProveedorPermisosRalph } from './proveedor-permisos';
-import { guildRegistryModule } from '@framework/core';
+import { guildRegistryModule, userRegistryModule } from '@framework/core';
 import { mensajeCreateListener } from './eventos/mensajes';
 import { miembroAddListener } from './eventos/membresia';
 import { RepositorioAlertas } from './persistencia/repositorio-alertas';
@@ -81,6 +81,9 @@ export const botDefinition = defineBot({
     // Guild Registry del framework: activado por defecto, configurable por
     // bot (enabled: false ⇒ sin listeners ni escrituras).
     { module: guildRegistryModule, config: { enabled: true } },
+    // User Registry: DESACTIVADO por defecto (regla del módulo); Ralph lo
+    // activa explícitamente para registrar usuarios y pertenencias.
+    { module: userRegistryModule, config: { enabled: true } },
   ],
   commands: comandosRalph,
   interactionHandlers: interaccionesRalph,

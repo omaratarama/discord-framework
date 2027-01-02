@@ -82,7 +82,12 @@ export class PermissionManager implements Authorizer {
   async authorize(request: AuthorizationRequest): Promise<AuthorizationDecision> {
     let grants: readonly PermissionGrant[];
     try {
-      grants = await this.config.provider.getGrants({ userId: request.userId, guildId: request.guildId });
+      grants = await this.config.provider.getGrants({
+        userId: request.userId,
+        guildId: request.guildId,
+        ...(request.discordPermissions !== undefined ? { discordPermissions: request.discordPermissions } : {}),
+        ...(request.guildOwnerId !== undefined ? { guildOwnerId: request.guildOwnerId } : {}),
+      });
     } catch (error) {
       this.config.logger.error(
         `El proveedor de permisos falló al consultar al usuario '${request.userId}': ${errorMessage(error)}`,

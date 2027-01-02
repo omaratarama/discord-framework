@@ -10,6 +10,7 @@ import { kickCommand, ayudaKick } from './kick';
 import { lockCommand, ayudaLock } from './lock';
 import { purgeCommand, ayudaPurge } from './purge';
 import { setupCommand, ayudaSetup } from './setup';
+import { startCommand, ayudaStart } from './start';
 import { slowmodeCommand, ayudaSlowmode } from './slowmode';
 import { timeoutCommand, ayudaTimeout } from './timeout';
 import { unbanCommand, ayudaUnban } from './unban';
@@ -33,6 +34,7 @@ export const comandosRalph: readonly CommandDefinition[] = [
   lockCommand,
   unlockCommand,
   setupCommand,
+  startCommand,
   configCommand,
   helpCommand,
   emergenciaCommand,
@@ -54,6 +56,7 @@ export const entradasAyuda: Readonly<Record<string, EntradaAyuda>> = {
   lock: ayudaLock,
   unlock: ayudaUnlock,
   setup: ayudaSetup,
+  start: ayudaStart,
   config: ayudaConfig,
   help: ayudaHelp,
   emergencia: ayudaEmergencia,

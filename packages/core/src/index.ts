@@ -33,14 +33,20 @@ export { createModuleHost, ModuleHost } from './module-host';
 
 // Fachada del sistema de módulos.
 export { defineModule } from '@framework/modules';
-export { guildRegistryModule } from '@framework/modules';
-export { createGuildRegistryStore, GuildRegistryStore } from '@framework/modules';
+export { guildRegistryModule, userRegistryModule } from '@framework/modules';
+export { createGuildRegistryStore, createUserRegistryStore } from '@framework/modules';
 export type {
   GuildRegistryConfig,
   GuildRegistro,
   GuildRow,
   ResumenSincronizacion,
   ResultadoRegistro,
+  UserRegistryConfig,
+  UserRegistro,
+  UserRow,
+  UserGuildRegistro,
+  UserGuildRow,
+  ResumenSincronizacionUsuarios,
 } from '@framework/modules';
 export { compararVersiones, parsearVersion, versionSatisface } from '@framework/modules';
 export { resolveModules } from '@framework/modules';

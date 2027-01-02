@@ -77,8 +77,19 @@ y `@framework/core`.
   jamás baneos por sospecha), `/emergencia` con captura y restauración solo
   de los cambios hechos por Ralph, y `/alertas`. Todo configurable por
   servidor con `/config proteccion` (y el paso del asistente).
-- **Guild Registry**: activado (módulo del framework) con la tabla `Guild`
-  en su propia base.
+- **Guild Registry y User Registry**: activados (módulos del framework) con
+  las tablas `Guild`, `User` y `UserGuild` en su propia base; el User
+  Registry mantiene un registro global por usuario con pertenencias
+  históricas por servidor.
+- **Autoridad nativa**: el propietario del servidor y los miembros con el
+  permiso nativo `Administrator` de Discord son Administradores de Ralph
+  sin configuración previa (comprobado en tiempo de ejecución; un cambio de
+  propietario surte efecto inmediato). Los roles internos (Administrador,
+  Moderador, Ayudante) siguen configurándose por servidor con `/setup` y
+  `/config`.
+- **/start**: punto de entrada según estado (asistente para propietario/
+  admin nativo, resumen para niveles de Ralph, explicación pública para
+  miembros).
 - Fuera de alcance: dashboard/API, PM2, publicación npm, otros bots.
 
 ## apps/dashboard — futuro

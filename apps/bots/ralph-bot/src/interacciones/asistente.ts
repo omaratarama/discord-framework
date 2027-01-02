@@ -175,10 +175,26 @@ export const asistenteGuardar = defineButtonHandler({
       return;
     }
     if (config.adminRoles.length === 0) {
-      await respond.ephemeralReply('Sin roles de Administrador de Ralph nadie podría administrar el bot: asigna al menos uno (paso 1).');
+      await respond.ephemeralReply(
+        'Sin roles de Administrador de Ralph nadie podría administrar el bot (salvo el propietario del servidor y los Administradores de Discord, que siempre tienen acceso administrativo): asigna al menos un rol (paso 1).',
+      );
       return;
     }
-    await deps.reposConfig.completar(guildId);
+    // Guardado resistente a carreras: solo el primer guardado simultáneo
+    // activa la configuración y registra el caso; los demás lo detectan.
+    const activada = await deps.database.getClient().ralphGuildConfig.updateMany({
+      where: { guildId, setupComplete: false },
+      data: { setupComplete: true },
+    });
+    if (activada.count === 0) {
+      await respond.deferUpdate();
+      await respond.editReply({
+        content: '✅ La configuración ya estaba guardada y activa (un guardado simultáneo la completó antes).',
+        embeds: [],
+        components: [],
+      });
+      return;
+    }
     deps.proveedor.invalidar(guildId);
     await deps.reposCasos.registrar({
       guildId,

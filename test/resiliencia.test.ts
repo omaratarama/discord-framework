@@ -117,7 +117,7 @@ describe.skipIf(!disponibles)('resiliencia con servicios reales (PostgreSQL y Re
 
   it('PostgreSQL: cierre del servicio → errores claros, salud degradada, sin conexiones zombis', async () => {
     const servicio = createDatabaseService({
-      url: 'postgresql://bot:bot@127.0.0.1:5432/bot_secundario',
+      url: 'postgresql://bot:bot@127.0.0.1:5432/bot_pruebas_a',
       logger,
       createClient: (url) => new PrismaClient({ datasources: { db: { url } } }),
     });

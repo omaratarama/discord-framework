@@ -100,6 +100,50 @@ pruebas del framework que necesitan estos modelos usan la ruina de pruebas de
 `test/fixtures/permisos/` (bases `bot_pruebas_a`/`bot_pruebas_b`, provisión
 automática e idempotente).
 
+## Fragmento User / UserGuild del User Registry
+
+El módulo `user-registry` (desactivado por defecto) requiere estos modelos
+en el esquema del bot que lo activa:
+
+```prisma
+model User {
+  id            String   @id
+  username      String?
+  globalName    String?
+  discriminator String?
+  avatar        String?
+  isBot         Boolean  @default(false)
+  firstSeenAt   DateTime @default(now())
+  lastSeenAt    DateTime @default(now())
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  pertenencias UserGuild[]
+
+  @@index([lastSeenAt])
+}
+
+model UserGuild {
+  userId          String    @id
+  guildId         String
+  nickname        String?
+  joinedAtDiscord DateTime?
+  firstSeenAt     DateTime  @default(now())
+  lastSeenAt      DateTime  @default(now())
+  isPresent       Boolean   @default(true)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@id([userId, guildId])
+  @@index([guildId, isPresent])
+  @@index([userId, isPresent])
+}
+```
+
+Ralph lo incluye desde su migración `user_registry`.
+
 ## Auto-asegurado del esquema al arrancar
 
 Ralph aplica `prisma migrate deploy` en cada arranque antes de iniciar los

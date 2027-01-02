@@ -86,6 +86,46 @@ model Guild {
   @@index([isPresent])
 }
 
+/// Registro global de usuarios observados por Ralph (módulo User Registry
+/// del framework): una fila principal por usuario; la información global no
+/// se duplica en las pertenencias.
+model User {
+  id           String   @id
+  username     String?
+  globalName   String?
+  discriminator String?
+  avatar       String?
+  isBot        Boolean  @default(false)
+  firstSeenAt  DateTime @default(now())
+  lastSeenAt   DateTime @default(now())
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  pertenencias UserGuild[]
+
+  @@index([lastSeenAt])
+}
+
+/// Pertenencia de un usuario a un servidor, con historial: la salida marca
+/// isPresent=false y JAMÁS borra la fila ni el registro global del usuario.
+model UserGuild {
+  userId           String
+  guildId          String
+  nickname         String?
+  joinedAtDiscord  DateTime?
+  firstSeenAt      DateTime @default(now())
+  lastSeenAt       DateTime @default(now())
+  isPresent        Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@id([userId, guildId])
+  @@index([guildId, isPresent])
+  @@index([userId, isPresent])
+}
+
 /// Contador de alertas por servidor: numeración secuencial y no ambigua.
 model RalphAlertCounter {
   guildId   String   @id

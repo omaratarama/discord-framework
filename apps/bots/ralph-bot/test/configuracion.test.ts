@@ -80,7 +80,7 @@ function textoDe(respuesta: Respuesta): string {
 }
 
 describe.skipIf(!pgDisponible)('autorización de Ralph por niveles de rol', () => {
-  it('los niveles conceden exactamente sus permisos; el nativo de Discord no concede nada', async () => {
+  it('los niveles conceden exactamente sus permisos; el Administrador nativo concede admin', async () => {
     const base = await baseRalph();
     const guild = guildDePrueba('niveles-permiso');
     await configurarServidor(base.reposConfig, guild);
@@ -97,11 +97,16 @@ describe.skipIf(!pgDisponible)('autorización de Ralph por niveles de rol', () =
     expect((await autorizador.authorize({ userId: 'carol', guildId: guild, requirements: { all: ['ralph.ban'] } })).allowed).toBe(false);
     expect((await autorizador.authorize({ userId: 'dana', guildId: guild, requirements: { all: ['ralph.warn'] } })).allowed).toBe(false);
 
-    // Un Administrador nativo de Discord sin rol de Ralph: nada concedido.
+    // Un Administrador nativo de Discord sin rol de Ralph: Administrador de
+    // Ralph (autoridad nativa de esta entrega); el permiso suelto no.
     const decision = await autorizador.authorize({
       userId: 'dana', guildId: guild, requirements: { all: ['ralph.ban'] }, discordPermissions: ['Administrator'],
     });
-    expect(decision.allowed).toBe(false);
+    expect(decision.allowed).toBe(true);
+    const permisoSuelto = await autorizador.authorize({
+      userId: 'dana', guildId: guild, requirements: { all: ['ralph.ban'] }, discordPermissions: ['BanMembers'],
+    });
+    expect(permisoSuelto.allowed).toBe(false);
 
     // Sin servidor no hay roles que evaluar.
     expect((await autorizador.authorize({ userId: 'ana', guildId: null, requirements: { all: ['ralph.ban'] } })).allowed).toBe(false);

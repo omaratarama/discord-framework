@@ -39,9 +39,19 @@ export class ProveedorPermisosRalph implements PermissionProvider {
     if (guildId === null || guildId === undefined || query.userId === '') {
       return []; // Sin servidor no hay roles de Ralph que evaluar.
     }
+    // Autoridad NATIVA, siempre vigente y sin configuración previa:
+    // el propietario del servidor y los miembros con el permiso nativo
+    // Administrator de Discord son Administradores de Ralph. Se comprueba en
+    // tiempo de ejecución (un cambio de propietario o de permisos surte
+    // efecto de inmediato) y nunca se persiste.
+    const esPropietario = query.guildOwnerId === query.userId;
+    const esAdminNativo = query.discordPermissions?.includes('Administrator') === true;
+    if (esPropietario || esAdminNativo) {
+      return [{ permission: 'role:ralph-admin', allowed: true }];
+    }
     const config = await this.config(guildId);
     if (config === null || !config.setupComplete) {
-      return []; // Servidor sin configurar: nadie autorizado.
+      return []; // Sin autoridad nativa y sin configurar: nadie autorizado.
     }
     const roles = await this.roles(guildId, query.userId);
     if (roles === null) {
@@ -63,10 +73,25 @@ export class ProveedorPermisosRalph implements PermissionProvider {
   /** Nivel efectivo del usuario en el servidor (para /help y mensajes claros). */
   async nivelDe(guildId: string, userId: string): Promise<NivelRalph | 'ninguno'> {
     const grants = await this.getGrants({ userId, guildId });
+    return this.nivelDeGrants(grants);
+  }
+
+  /** Nivel a partir de concesiones ya resueltas (p. ej. con datos de interacción). */
+  nivelDeGrants(grants: readonly PermissionGrant[]): NivelRalph | 'ninguno' {
     if (grants.some((g) => g.permission === 'role:ralph-admin')) return 'admin';
     if (grants.some((g) => g.permission === 'role:ralph-moderador')) return 'moderador';
     if (grants.some((g) => g.permission === 'role:ralph-ayudante')) return 'ayudante';
     return 'ninguno';
+  }
+
+  /** Concesiones completas de un usuario (incluida la autoridad nativa). */
+  async grantsDe(guildId: string, userId: string, entrada: { readonly guildOwnerId?: string; readonly discordPermissions?: readonly string[] } = {}): Promise<readonly PermissionGrant[]> {
+    return this.getGrants({
+      userId,
+      guildId,
+      ...(entrada.guildOwnerId !== undefined ? { guildOwnerId: entrada.guildOwnerId } : {}),
+      ...(entrada.discordPermissions !== undefined ? { discordPermissions: entrada.discordPermissions } : {}),
+    });
   }
 
   /** Invalida la antememoria tras cambios de configuración (inmediato). */

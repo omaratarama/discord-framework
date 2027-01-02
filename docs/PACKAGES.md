@@ -420,6 +420,26 @@ activa por defecto (`modules: [{ module: guildRegistryModule }]`).
 - `createGuildRegistryStore(database)`: almacén sobre el modelo `Guild`
   (fragmento en docs/MIGRATIONS.md) del schema del propio bot.
 
+### User Registry (módulo de `@framework/modules`)
+
+Registro global reutilizable de usuarios de Discord observados por un bot,
+con sus pertenencias por servidor — en la base de datos propia del bot.
+
+- `userRegistryModule`: **desactivado por defecto** (`enabled: false`);
+  cada bot lo activa explícitamente en su `modules` (Ralph lo hace). Con
+  `enabled: false` no registra listeners ni ejecuta escritura alguna.
+- Un usuario tiene UN registro principal (`User`) aunque participe en varios
+  servidores; cada (usuario, servidor) es una relación (`UserGuild`) con
+  nickname, fecha de incorporación e historial: la salida marca la
+  pertenencia como inactiva sin borrar nada ni tocar el registro global.
+- Eventos: `guildMemberAdd`, `guildMemberRemove`, `guildMemberUpdate` y
+  `userUpdate` (solo campos que cambiaron; nunca pisa valores ausentes),
+  más sincronización por servidor en `clientReady`.
+- `createUserRegistryStore(database)`: almacén sobre los modelos
+  `User`/`UserGuild` (fragmento en docs/MIGRATIONS.md) del schema del bot.
+- Convive con `guild-registry` de forma independiente (cualquier
+  combinación de activación funciona; verificado en pruebas).
+
 ## Paquetes planificados (próximas entregas)
 
 No se han creado todavía para no dejar paquetes vacíos sin propósito; su lugar

@@ -16,8 +16,13 @@ export const helpCommand = defineCommand({
     const { entradasAyuda } = await import('./registro');
     const deps = dependencias();
     const guildId = interaction.guildId;
+    // Nivel con autoridad nativa incluida (propietario / Administrator).
     const nivel: NivelRalph | 'ninguno' =
-      guildId !== null ? await deps.proveedor.nivelDe(guildId, interaction.user.id) : 'ninguno';
+      guildId !== null
+        ? deps.proveedor.nivelDeGrants(await deps.proveedor.grantsDe(guildId, interaction.user.id, {
+            ...(interaction.guild?.ownerId !== undefined ? { guildOwnerId: interaction.guild.ownerId } : {}),
+          }))
+        : 'ninguno';
     const consulta = interaction.options.getString('comando')?.trim().toLowerCase();
     if (consulta !== undefined && consulta !== '') {
       const entrada = entradasAyuda[consulta];

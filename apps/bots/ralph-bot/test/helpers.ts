@@ -93,6 +93,30 @@ export function servidorFake(
   } as unknown as Guild;
 }
 
+/** Interacción de comando simulada con autoridad del servidor incluida. */
+export function interaccionAutoridad(
+  guildId: string,
+  userId: string,
+  opciones: { ownerId?: string; permisosNativos?: string[] } = {},
+): Record<string, unknown> {
+  return {
+    guild: servidorFake(guildId, { ownerId: opciones.ownerId, cliente: clienteFake() }),
+    guildId,
+    memberPermissions: { toArray: () => opciones.permisosNativos ?? [] },
+    client: clienteFake(),
+    channel: null,
+    user: { id: userId, tag: `${userId}#0000` },
+    options: {
+      getUser: () => null,
+      getString: () => null,
+      getInteger: () => null,
+      getChannel: () => null,
+      getSubcommand: () => null,
+      getSubcommandGroup: () => null,
+    },
+  };
+}
+
 /** Opciones de interacción simuladas según un mapa de valores. */
 export function opcionesFake(valores: Record<string, unknown>): Record<string, Mock> {
   return {

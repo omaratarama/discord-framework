@@ -44,7 +44,10 @@ versionados con dependencias, métricas y gestión central de errores.
   inicialización y detección de ciclos, contexto controlado por módulo
   (config validada por bot, registros, permisos, servicios), registro de
   servicios con autorización por dependencia declarada y ciclo de vida con
-  reversión exacta (sin registros residuales ni errores ocultos).
+  reversión exacta (sin registros residuales ni errores ocultos). Incluye
+  `guild-registry` (servidores del bot; activado por defecto) y
+  `user-registry` (registro global de usuarios con pertenencias;
+  desactivado por defecto), configurables por instancia.
 - **Cooldowns y rate limiting** (`@framework/limits`): políticas por comando o
   handler (alcances por usuario, servidor, comando, global o clave),
   ventana fija y cubo de fichas, memoria o Redis **atómico** (Lua), y

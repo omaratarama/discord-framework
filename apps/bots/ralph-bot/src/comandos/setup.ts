@@ -1,8 +1,23 @@
 import { SlashCommandBuilder } from 'discord.js';
-import { defineCommand } from '@framework/core';
+import { defineCommand, type Responder } from '@framework/core';
 import type { EntradaAyuda } from '../ayuda';
 import { dependencias } from '../dependencias';
 import { pasoRoles } from '../interacciones/pasos';
+
+/** Lógica de arranque del asistente, compartida por /setup y /start. */
+export async function arrancarAsistente(guildId: string, respond: Responder): Promise<void> {
+  const config = await dependencias().reposConfig.leer(guildId);
+  if (config !== null && config.setupComplete) {
+    await respond.ephemeralReply(
+      'Este servidor ya tiene Ralph configurado. Usa /config para consultar o modificar valores.',
+    );
+    return;
+  }
+  // Una configuración incompleta se continúa donde estaba: el paso 1 es
+  // idempotente (aplica campos parciales sin duplicar nada).
+  const paso = pasoRoles('admin', 1);
+  await respond.ephemeralReply({ embeds: paso.embeds, components: paso.components });
+}
 
 /** Arranca el asistente guiado de configuración ( Administrador de Ralph). */
 export const setupCommand = defineCommand({
@@ -15,15 +30,7 @@ export const setupCommand = defineCommand({
       await respond.ephemeralReply('La configuración solo puede hacerse dentro de un servidor.');
       return;
     }
-    const config = await dependencias().reposConfig.leer(interaction.guildId);
-    if (config !== null && config.setupComplete) {
-      await respond.ephemeralReply(
-        'Este servidor ya tiene Ralph configurado. Usa /config para consultar o modificar valores.',
-      );
-      return;
-    }
-    const paso = pasoRoles('admin', 1);
-    await respond.ephemeralReply({ embeds: paso.embeds, components: paso.components });
+    await arrancarAsistente(interaction.guildId, respond);
   },
 });
 

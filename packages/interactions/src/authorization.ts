@@ -13,6 +13,12 @@ export interface InteractionAuthSource {
   readonly userId: string | null;
   readonly guildId: string | null;
   readonly memberPermissions: readonly string[];
+  /**
+   * Propietario del servidor de la interacción, cuando es conocible: los
+   * proveedores pueden reconocerlo automáticamente como autoridad nativa
+   * (cero configuración). Opcional para no romper usos existentes.
+   */
+  readonly guildOwnerId: string | null;
 }
 
 /** Construye la solicitud de autorización desde la interacción. */
@@ -25,6 +31,7 @@ export function construirSolicitud(
     guildId: source.guildId,
     requirements,
     ...(source.memberPermissions.length > 0 ? { discordPermissions: source.memberPermissions } : {}),
+    ...(source.guildOwnerId !== null ? { guildOwnerId: source.guildOwnerId } : {}),
   };
 }
 
@@ -90,10 +97,12 @@ export function fuenteDeAutorizacion(interaction: {
   readonly user?: { readonly id: string } | null;
   readonly guildId: string | null;
   readonly memberPermissions?: { toArray(): string[] } | null;
+  readonly guild?: { readonly ownerId?: string } | null;
 }): InteractionAuthSource {
   return {
     userId: interaction.user?.id ?? null,
     guildId: interaction.guildId,
     memberPermissions: interaction.memberPermissions?.toArray() ?? [],
+    guildOwnerId: interaction.guild?.ownerId ?? null,
   };
 }

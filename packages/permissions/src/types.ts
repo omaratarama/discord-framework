@@ -19,6 +19,10 @@ export interface RoleDefinition {
 export interface PermissionQuery {
   readonly userId: string;
   readonly guildId: string | null;
+  /** Flags nativos de Discord del miembro; el proveedor decide cómo usarlos. */
+  readonly discordPermissions?: readonly string[];
+  /** Propietario del servidor; el proveedor decide cómo usarlo. */
+  readonly guildOwnerId?: string;
 }
 
 /**
@@ -46,6 +50,11 @@ export interface AuthorizationRequest {
   readonly requirements: PermissionRequirements;
   /** Flags nativos de Discord del miembro (p. ej. 'Administrator'); se fusionan como 'discord.<flag>'. */
   readonly discordPermissions?: readonly string[];
+  /**
+   * Propietario del servidor, cuando es conocible: permite a los proveedores
+   * reconocer al propietario como autoridad nativa sin configuración previa.
+   */
+  readonly guildOwnerId?: string;
 }
 
 /** Motivo de la decisión, para auditoría estructurada. */
