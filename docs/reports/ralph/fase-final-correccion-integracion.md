@@ -154,7 +154,9 @@ Pruebas: `autoridad-nativa.test.ts` y `user-registry.test.ts` nuevas;
 
 ## 10. Publicación
 
-Commit único descriptivo empujado a `main` de
-`github.com/omaratarama/discord-framework` (hash al final del informe
-siguiente al push). Sin `.env`, `node_modules`, `dist` ni clientes generados
-(verificado contra el árbol remoto). Informe en `docs/reports/ralph/`.
+Commit `b2552e84936029c6923fd129995ba5ded6f86462` empujado a `main` de
+`github.com/omaratarama/discord-framework` (push verificado contra la API:
+HEAD remoto coincide; autor del commit `omaratarama
+<363229610+omaratarama@users.noreply.github.com>`, sin líneas de co-autor).
+28 archivos en el commit, sin `.env`, `node_modules`, `dist` ni clientes
+generados. Informe en `docs/reports/ralph/`.
